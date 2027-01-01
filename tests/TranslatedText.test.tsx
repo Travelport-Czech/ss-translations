@@ -26,6 +26,14 @@ const Text: React.FunctionComponent<Props> = (props) => {
 }
 
 describe('TranslatedText test', () => {
+  it('renders nothing for an empty translation', () => {
+    const result = renderToStaticMarkup(
+      <TranslatedText name="Suffix" language="cs" translations={{ cs: { Suffix: '' } }} />
+    )
+
+    expect(result).toBe('')
+  })
+
   it('should success with basic example with animals', () => {
     const result = renderToStaticMarkup(
       <Text name={TranslationEnum.Dog} language="en">

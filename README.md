@@ -153,6 +153,24 @@ const Text: React.FunctionComponent<Props> = (props) => {
 // after render: dog <span>Dr.</span> <span>Jack</span>
 ```
 
+## Empty translations
+
+Use an empty string to omit text in a specific language.
+
+```typescript
+const suffixes = {
+  en: { Suffix: ' (optional)' },
+  cs: { Suffix: '' }
+}
+
+translate('Suffix', [], 'en', suffixes) // ' (optional)'
+translate('Suffix', [], 'cs', suffixes) // ''
+```
+
+For an empty translation, `translate` returns `''` and `TranslatedText` renders nothing.
+An empty translation has no placeholders, so it accepts zero parameters.
+Missing keys and non-string values such as `undefined` or `null` still throw.
+
 ## Placeholders
 * `{?}` - parameter
 * `{_}` - fixed space

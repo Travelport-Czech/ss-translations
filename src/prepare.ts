@@ -12,7 +12,7 @@ export const prepare = (
   }
 
   const translatedMessage = translationTable[translationKey]
-  if (!translatedMessage) {
+  if (typeof translatedMessage !== 'string') {
     throw new Error(`Missing translations for key '${translationKey}'`)
   }
 

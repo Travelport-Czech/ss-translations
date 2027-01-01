@@ -14,6 +14,19 @@ const t = (key: TranslationEnum, params: string[], language: string) => {
 }
 
 describe('translate test', () => {
+  it('distinguishes an empty translation from a missing key', () => {
+    const table = { cs: { Suffix: '' } }
+
+    expect(translate('Suffix', [], 'cs', table)).toBe('')
+    expect(() => translate('Missing', [], 'cs', table)).toThrow("Missing translations for key 'Missing'")
+  })
+
+  it('rejects parameters for an empty translation', () => {
+    const table = { cs: { Suffix: '' } }
+
+    expect(() => translate('Suffix', ['extra'], 'cs', table)).toThrow("Bad number of params for message ''")
+  })
+
   it('should success with basic example with animals', () => {
     const translationKey = TranslationEnum.Dog
     const translationParams = ['Dr.', 'Jack']
