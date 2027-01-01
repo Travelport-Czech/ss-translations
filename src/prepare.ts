@@ -16,6 +16,10 @@ export const prepare = (
     throw new Error(`Missing translations for key '${translationKey}'`)
   }
 
+  if (translatedMessage === '') {
+    return []
+  }
+
   const parts = translatedMessage.split('{?}')
   if (parts.length - 1 !== translationKeyParams.length) {
     throw new Error(`Bad number of params for message '${translatedMessage}'`)

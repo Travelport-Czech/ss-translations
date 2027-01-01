@@ -34,6 +34,16 @@ describe('TranslatedText test', () => {
     expect(result).toBe('')
   })
 
+  it('omits children when the selected translation is empty', () => {
+    const result = renderToStaticMarkup(
+      <TranslatedText name="Welcome" language="cs" translations={{ cs: { Welcome: '' } }}>
+        <strong>Petr</strong>
+      </TranslatedText>
+    )
+
+    expect(result).toBe('')
+  })
+
   it('should success with basic example with animals', () => {
     const result = renderToStaticMarkup(
       <Text name={TranslationEnum.Dog} language="en">

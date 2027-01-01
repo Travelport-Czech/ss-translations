@@ -21,10 +21,18 @@ describe('translate test', () => {
     expect(() => translate('Missing', [], 'cs', table)).toThrow("Missing translations for key 'Missing'")
   })
 
-  it('rejects parameters for an empty translation', () => {
-    const table = { cs: { Suffix: '' } }
+  it('ignores parameters when the selected translation is empty', () => {
+    const greetings = {
+      en: { Welcome: 'Hello, {?}!' },
+      cs: { Welcome: '' }
+    }
 
-    expect(() => translate('Suffix', ['extra'], 'cs', table)).toThrow("Bad number of params for message ''")
+    expect(translate('Welcome', ['Petr'], 'en', greetings)).toBe('Hello, Petr!')
+    expect(translate('Welcome', ['Petr'], 'cs', greetings)).toBe('')
+  })
+
+  it('rejects extra parameters for non-empty translations without placeholders', () => {
+    expect(() => t(TranslationEnum.Cat, ['extra'], 'en')).toThrow("Bad number of params for message 'cat'")
   })
 
   it('should success with basic example with animals', () => {
