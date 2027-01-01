@@ -49,7 +49,7 @@ const result = t(translationKey, translationParams, language)
 // result: 'dog Dr. Jack'
 ```
 
-Number of params {?} is checked:
+For non-empty translations, the number of parameters must match the number of `{?}` placeholders.
 
 ```typescript
 const translationKey = TranslationEnum.Dog
@@ -152,6 +152,24 @@ const Text: React.FunctionComponent<Props> = (props) => {
 
 // after render: dog <span>Dr.</span> <span>Jack</span>
 ```
+
+## Empty translations
+
+Use `''` to omit a message in a specific language. You can pass the same parameters in every language.
+
+```typescript
+const greetings = {
+  en: { Welcome: 'Hello, {?}!' },
+  cs: { Welcome: '' }
+}
+
+translate('Welcome', ['Petr'], 'en', greetings) // 'Hello, Petr!'
+translate('Welcome', ['Petr'], 'cs', greetings) // ''
+```
+
+For an empty translation, `translate` ignores all parameters and returns `''`.
+`TranslatedText` ignores its children and renders nothing.
+Missing keys and non-string values such as `undefined` or `null` still throw.
 
 ## Placeholders
 * `{?}` - parameter
